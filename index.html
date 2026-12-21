@@ -4,7 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="description" content="看得見的邏輯閘｜邏輯設計先修班。2027 寒假四天、每梯 4 人小班，從 0 與 1、二進位、邏輯閘、加法器一路走到 flip-flop、暫存器與 CPU 概念，同時學會寫 Arduino。台北車站旁上課，早鳥 NT$12,800。" />
+    <meta name="description" content="看得見的邏輯閘｜邏輯設計先修班。2027 寒假四天、每梯 4 人小班，適合國一至高三，從 0 與 1、二進位、邏輯閘、加法器一路走到暫存器與 CPU 概念，同時學會寫 Arduino。台北車站旁上課，早鳥 NT$12,800。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="看得見的邏輯閘｜邏輯設計先修班" />
+    <meta property="og:description" content="2027 寒假四天、每梯 4 人小班，適合國一至高三。從 0 與 1、邏輯閘、加法器走到暫存器與 CPU 概念，親手接電路、寫 Arduino。台北車站旁上課，早鳥 NT$12,800。" />
+    <meta property="og:url" content="https://xiaoxin-logic.github.io/logic-design-class/" />
+    <meta property="og:image" content="https://xiaoxin-logic.github.io/logic-design-class/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <link rel="icon" href="data:," />
     <title>看得見的邏輯閘｜邏輯設計先修班</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -354,6 +361,11 @@
       .day-lines li { background: var(--mint-2); border-radius: 8px; padding: 0.9rem 1.05rem; line-height: 1.65; }
       .day-lines b { color: var(--teal-ink); white-space: nowrap; }
       .takeaways { list-style: none; margin: 0 0 1.3rem; padding: 0; display: grid; gap: 0.45rem; }
+      .takeaways li { position: relative; padding-left: 1.1rem; }
+      .takeaways li::before {
+        content: ""; position: absolute; left: 0; top: 0.62em;
+        width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--teal);
+      }
       @media (min-width: 720px) { .takeaways { grid-template-columns: 1fr 1fr; gap: 0.6rem 1.6rem; } }
       @media (min-width: 720px) { .outcomes-grid { grid-template-columns: 1fr 1fr; gap: 1rem 1.6rem; } }
 
@@ -602,6 +614,8 @@
       .pc-cta[disabled] { background: #c8d8d4; color: #5f737a; cursor: not-allowed; opacity: 1; }
       .pc-note { text-align: center; color: var(--muted); font-size: 0.88rem; margin: 0.85rem 0 0; }
       .pc-note b { color: var(--teal-ink); }
+      .pc-pay { text-align: center; color: var(--muted); font-size: 0.9rem; line-height: 1.65; margin: 0 0 1.15rem; }
+      .pc-pay b { color: var(--teal-ink); }
       .pc-dates { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: 1rem; display: grid; gap: 0.45rem; font-size: 0.92rem; color: var(--muted); }
       .pc-dates .mono { color: var(--ink); font-weight: 700; }
 
@@ -644,6 +658,7 @@
       }
       .refund-box h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
       .refund-box ul { margin: 0 0 0.9rem; padding-left: 1.2rem; color: var(--muted); font-size: 0.95rem; }
+      .refund-box p { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.95rem; }
       .agree-row {
         display: flex; align-items: center; gap: 0.65rem; cursor: pointer;
         font-weight: 900; min-height: 2.75rem;
@@ -747,6 +762,7 @@
             <span class="tag">實體課程</span>
             <span class="tag">四人小班</span>
             <span class="tag">電機先修</span>
+            <span class="tag">國一至高三</span>
             <span class="tag warm">想讀電機系？喜歡手作？<br />⚡2027寒假，最硬核的電機先修專班⚡<br />額滿為止，錯過不再！！</span>
           </div>
           <h1>看得見的邏輯閘<br /><span class="hl">邏輯設計先修班</span></h1>
@@ -799,9 +815,22 @@
             <div class="price-center" id="price-tag-wrap">
               <span class="price-tag" id="countdown" role="timer" aria-label="早鳥倒數">
                 <span id="cd-title">早鳥倒數</span>
-                <span class="cd-time" aria-hidden="true"><b id="cd-d">--</b> 天 <b id="cd-h">--</b> 小時</span>
+                <span class="cd-time" aria-hidden="true"><b id="cd-d">20</b> 天 <b id="cd-h">15</b> 小時</span>
               </span>
             </div>
+            <script>
+              (function () {
+                var now = new Date();
+                var early = new Date("2027-01-10T23:59:59+08:00");
+                var reg = new Date("2027-01-17T23:59:59+08:00");
+                if (now > reg) return;
+                var diff = Math.max(0, (now <= early ? early : reg) - now);
+                var h = Math.floor(diff / 3600000) % 24;
+                document.getElementById("cd-title").textContent = now <= early ? "早鳥倒數" : "報名截止倒數";
+                document.getElementById("cd-d").textContent = Math.floor(diff / 86400000);
+                document.getElementById("cd-h").textContent = (h < 10 ? "0" : "") + h;
+              })();
+            </script>
             <p class="price-until" id="price-until">2027 年 <span class="mono">1/10</span>（日）前報名適用</p>
             <div class="breakdown" id="price-breakdown">
               <div class="row"><span>訂金（報名時繳納，保留名額）</span><span class="mono">NT$5,000</span></div>
@@ -812,8 +841,9 @@
               <li><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 l5 5 L20 6.5" fill="none" stroke="#00a896" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>每梯只收 4 人，16 小時紮實教學</li>
               <li><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 l5 5 L20 6.5" fill="none" stroke="#00a896" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>基本程式語法教學，學邏輯設計順帶學會 Coding</li>
               <li><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 l5 5 L20 6.5" fill="none" stroke="#00a896" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>含 Arduino 教材板與實驗材料，課堂作品可帶回家～</li>
-              <li><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 l5 5 L20 6.5" fill="none" stroke="#00a896" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>學員須自備筆電上課使用</li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 l5 5 L20 6.5" fill="none" stroke="#00a896" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>學員須自備筆電上課使用；若無法自備，可代租筆電，四天 NT$1,500（押金另計，課程結束退還）</li>
             </ul>
+            <p class="pc-pay">繳費方式：訂金 NT$5,000 與尾款以<b>銀行轉帳</b>繳納，報名後老師會電話聯絡並提供轉帳資訊。</p>
             <div class="pc-session-picker">
               <p class="pc-session-title" id="pc-session-title">選擇梯次</p>
               <div class="pc-session-options" role="radiogroup" aria-labelledby="pc-session-title">
@@ -857,11 +887,11 @@
               </span>
             </div>
             <div class="chips">
-              <span class="chip">台大電機碩士 × Google 工程師</span>
+              <span class="chip">台大電機碩士</span>
               <span class="chip">原 猿創力冬令營線上課程老師</span>
             </div>
             <p>
-              小新老師，24 歲，<strong class="hl">台大電機碩士應屆畢業</strong>，將於二月<strong class="hl">入職 Google 擔任工程師</strong>，同時也是一名熱愛手作與發明的創作者。
+              小新老師，24 歲，<strong class="hl">台大電機碩士應屆畢業</strong>，將於 2027 年 2 月加入 Google 擔任硬體工程師，同時也是一名熱愛手作與發明的創作者。
             </p>
             <p>
               邏輯設計是電機領域最核心的基礎之一——如果您的孩子跟我一樣<strong class="hl">喜歡動手做東西</strong>，我已經準備好帶著滿滿的熱忱，手把手帶孩子走進科學的世界。<strong class="hl">這堂課教的不是課本摘要</strong>，而是親眼看見電訊號點亮 LED 燈，<strong class="hl">學會工程師每天真正在用的思維方式</strong>。
@@ -870,9 +900,7 @@
 
           <!-- 上課地點 -->
           <section class="card" id="location">
-            <h2>上課地點
-              <span class="sub">台北車站旁上課，步行約 5 分鐘，交通方便，家長接送也容易。</span>
-            </h2>
+            <h2>上課地點</h2>
             <dl class="info-list">
               <div class="info-row">
                 <dt><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 s-7-5.6-7-11 a7 7 0 0 1 14 0 c0 5.4-7 11-7 11 z" fill="none" stroke="#00a896" stroke-width="2"/><circle cx="12" cy="10" r="2.8" fill="none" stroke="#00a896" stroke-width="2"/></svg>教室</dt>
@@ -892,7 +920,7 @@
           <!-- 關於課程 -->
           <section class="card" id="about">
             <h2>關於課程</h2>
-            <p>孩子不需要寫過程式，<strong class="hl">不用任何先備知識</strong>。只要孩子喜歡科學，對理工科有好奇心，小新老師會從零開始，一步一步帶你做完。</p>
+            <p>適合<strong class="hl">國一至高三</strong>。孩子不需要寫過程式，<strong class="hl">不用任何先備知識</strong>。只要孩子喜歡科學，對理工科有好奇心，小新老師會從零開始，一步一步帶你做完。</p>
 
             <h3 class="about-intro-title">四天，我們這樣走：</h3>
             <div class="mainline" aria-label="四天課程主線">
@@ -912,14 +940,14 @@
             <p>每天都有動手實作與檢查理解，作品和 Arduino 教材板都可以帶回家。</p>
 
             <h3 class="outcomes-title">為什麼是這堂課？</h3>
-            <p>市面上的程式營隊很多，<strong class="hl">但真正能改變孩子學習方式的課，很少</strong>。我畢業於台大電機碩士、是即將入職 Google 的工程師，在入職前的空檔，我想教的不是課本摘要，而是想分享比知識更有價值的思維力。4 位學生的小班制，老師能看著每個人動手做，卡關的地方馬上陪他想通。<strong class="hl">四天的時間很短，但足夠讓孩子看到一種耳目一新的學習方式</strong>。</p>
+            <p>市面上的程式營隊很多，<strong class="hl">但真正能改變孩子學習方式的課，很少</strong>。我畢業於台大電機碩士，將於 2027 年 2 月加入 Google 擔任硬體工程師，在入職前的空檔，我想教的不是課本摘要，而是想分享比知識更有價值的思維力。4 位學生的小班制，老師能看著每個人動手做，卡關的地方馬上陪他想通。<strong class="hl">四天的時間很短，但足夠讓孩子看到一種耳目一新的學習方式</strong>。</p>
 
             <h3 class="outcomes-title">上完之後，孩子會帶走什麼？</h3>
             <ul class="takeaways">
-              <li>・親手做出的 Arduino 電路作品</li>
-              <li>・數位電路與邏輯設計的基礎</li>
-              <li>・對電機系有個基本的了解</li>
-              <li>・一套更適合長久學習的思維力</li>
+              <li>親手做出的 Arduino 電路作品</li>
+              <li>數位電路與邏輯設計的基礎</li>
+              <li>對電機系有個基本的了解</li>
+              <li>一套更適合長久學習的思維力</li>
             </ul>
 
             <p>想讀電機系的孩子，這四天是比別人早一步的起點；還不確定的孩子，也能先親手試過，再決定要不要走這條路。</p>
@@ -944,8 +972,8 @@
                 <p>上午班 08:00、下午班 13:00，於九宮格京站館 805 室上課。</p>
               </div>
             </div>
-            <p class="schedule-note">學費包含 Arduino 教材板和實驗材料，課堂作品可以帶回家。訂金 NT$5,000 保留名額，尾款繳款期限到 2027 年 1 月 22 日。</p>
-            <div class="trust">
+            <p class="schedule-note">學費包含 Arduino 教材板和實驗材料，課堂作品可以帶回家。訂金 NT$5,000 保留名額，尾款繳款期限到 2027 年 1 月 22 日。訂金與尾款以銀行轉帳繳納，報名後老師會電話聯絡並提供轉帳資訊。</p>
+            <div class="trust anchor" id="refund-rules">
               <div class="trust-head">
                 <span class="shield" aria-hidden="true">
                   <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 3 l7 3 v6 c0 4.4-3 7.4-7 9 c-4-1.6-7-4.6-7-9 V6 z" fill="none" stroke="#00a896" stroke-width="2"/><path d="M9 12 l2.2 2.2 L15.5 10" fill="none" stroke="#00a896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1041,6 +1069,10 @@
           <section class="card" id="faq">
             <h2>常見問題</h2>
             <details class="expand">
+              <summary>適合幾年級的孩子參加？</summary>
+              <div class="body"><p>適合國一至高三。課程從 0 與 1 開始、不用任何先備知識，只要孩子喜歡科學、對理工科有好奇心，就可以參加；每梯只收 4 人，老師能依每個孩子的進度手把手帶。</p></div>
+            </details>
+            <details class="expand">
               <summary>完全沒學過程式或電路，可以參加嗎？</summary>
               <div class="body"><p>可以。這是「先修班」，課程從電腦最底層的 0 與 1 開始帶，不需要先學過邏輯設計。Arduino 程式會在實作前一步步教，也會準備範例程式對照，目標是讓學生自己把邏輯寫出來；每梯只有 4 人，跟不上時可以馬上問，每天還有檢查理解的小任務確認進度。</p></div>
             </details>
@@ -1050,7 +1082,7 @@
             </details>
             <details class="expand">
               <summary>學費包含什麼？材料可以帶回家嗎？</summary>
-              <div class="body"><p>學費包含 16 小時小班教學、Arduino 教材板與實驗材料。Arduino 與課堂作品都可以帶回家，課後能繼續自己動手玩、改電路。學員另外需自備筆電上課使用。</p></div>
+              <div class="body"><p>學費包含 16 小時小班教學、Arduino 教材板與實驗材料。Arduino 與課堂作品都可以帶回家，課後能繼續自己動手玩、改電路。學員另外需自備筆電上課使用；若無法自備，可代租筆電，四天 NT$1,500（押金另計，課程結束退還）。</p></div>
             </details>
             <details class="expand">
               <summary>如果報名人數不足，會怎麼處理？</summary>
@@ -1058,20 +1090,12 @@
             </details>
             <details class="expand">
               <summary>退費規則是什麼？</summary>
-              <div class="body">
-                <ul class="refund-list" style="margin-top:0">
-                  <li><span class="when"><span class="mono">2027/01/10</span> 前（含當日）取消</span><b>退還已繳費用 90%</b></li>
-                  <li><span class="when"><span class="mono">2027/01/11 – 01/17</span> 取消</span><b>退還已繳費用 50%</b></li>
-                  <li><span class="when"><span class="mono">2027/01/18</span> 起（含當日）取消或缺席<span class="sub">材料套件可領取</span></span><b>不退費</b></li>
-                  <li><span class="when">報名人數少於 4 人，不開班</span><b>全額退費</b></li>
-                </ul>
-                <p class="muted" style="margin-top:0.85rem">材料需提前訂購備齊，因此越接近開課，取消的退費比例越低；不開班時則不受此限，一律全額退還。</p>
-              </div>
+              <div class="body"><p>1/10 前取消退還 90%、1/11–1/17 取消退還 50%、1/18 起不退費（材料套件可領取）；報名人數少於 4 人不開班，全額退費。<a href="#refund-rules">查看完整退費規則</a></p></div>
             </details>
             <details class="expand">
               <summary>四天每天的課程內容是什麼？</summary>
               <div class="body">
-                <p>第一天：0 與 1、二進位、開關與 LED 實作、Arduino 入門、AND／OR／NOT 與真值表。第二天：NAND／NOR／XOR、布林代數、卡諾圖邏輯簡化，並實作兩個自選邏輯閘。第三天：半加器、全加器、負數與溢位、二補數，並完成全加器實作。第四天：組合與循序電路、flip-flop 與時脈、暫存器、多工器與解碼器、ALU、指令與程式計數器，用 Arduino 呈現簡化 CPU 流程，最後成果分享。</p>
+                <p>第一天：理解 0 與 1、數位電路，用 Arduino 實現邏輯閘，親手點亮 LED。第二天：真值表、邏輯化簡，開始了解如何建立、優化複雜電路。第三天：加法器、乘法器、暫存器，從邏輯到運算單元。第四天：在 Arduino 裡搭建一個 ALU、學習指令，理解 CPU 如何完成複雜運算。</p>
                 <p>每天都有檢查理解的小任務與課後小知識（量子電腦、電晶體與 IC、阿波羅登月電腦、摩爾定律），逐日細節見本頁「關於課程」中的四天安排。</p>
               </div>
             </details>
@@ -1087,7 +1111,7 @@
               <span class="sub">2027/01/29（五）– 02/01（一）四天，每梯只收 4 人。填寫送出後，老師會打電話與家長聯絡確認，並加 Line 聯繫。</span>
             </h2>
 
-            <div class="signup-closed" id="signup-closed">本梯次報名已截止，謝謝您的關注。</div>
+            <div class="signup-closed" id="signup-closed"></div>
 
             <form id="signup-form" novalidate>
               <p class="pc-session-title" id="form-session-title">選擇梯次<span class="req" aria-hidden="true">*</span></p>
@@ -1150,12 +1174,7 @@
 
               <div class="refund-box">
                 <h3>退費規則（請勾選同意）</h3>
-                <ul>
-                  <li>1/10 前取消：退還 90%</li>
-                  <li>1/11–1/17 取消：退還 50%</li>
-                  <li>1/18 後取消：不退費，材料可領取</li>
-                  <li>少於 4 人不開班：全額退還</li>
-                </ul>
+                <p>1/10 前取消退還 90%、1/11–1/17 取消退還 50%、1/18 起不退費（材料可領取）；少於 4 人不開班，全額退還。<a href="#refund-rules">查看完整退費規則</a></p>
                 <label class="agree-row"><input type="checkbox" id="f-agree" name="agree" value="我已閱讀並同意" required />我已閱讀並同意</label>
               </div>
 
@@ -1201,6 +1220,7 @@
             看得見的邏輯閘｜邏輯設計先修班
           </p>
           <p>授課老師：小新老師（台大電機碩士）</p>
+          <p>本課程為個人教學活動，與任職公司無關。</p>
         </div>
         <div>
           <p><b>課程時間</b></p>
@@ -1377,6 +1397,7 @@
             document.getElementById("sb-amount").textContent = "報名已截止";
             document.getElementById("sb-note").textContent = "課程 1/29 – 2/1 · 每梯 4 人";
             note.textContent = "本梯次報名已截止。課程於 2027 年 1 月 29 日至 2 月 1 日舉行。";
+            document.getElementById("signup-closed").textContent = "本梯次報名已截止，謝謝您的關注。";
             document.querySelectorAll("[data-signup]").forEach(function (b) {
               b.textContent = "報名已截止";
               b.disabled = true;
@@ -1480,7 +1501,9 @@
         }
         if (currentPhase === "closed") {
           signupForm.style.display = "none";
-          document.getElementById("signup-closed").classList.add("show");
+          var closedBox = document.getElementById("signup-closed");
+          closedBox.textContent = "本梯次報名已截止，謝謝您的關注。";
+          closedBox.classList.add("show");
         }
         signupForm.addEventListener("submit", function (ev) {
           ev.preventDefault();
