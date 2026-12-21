@@ -605,6 +605,77 @@
       .pc-dates { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: 1rem; display: grid; gap: 0.45rem; font-size: 0.92rem; color: var(--muted); }
       .pc-dates .mono { color: var(--ink); font-weight: 700; }
 
+      /* ---------- Signup form ---------- */
+      .signup-note {
+        background: var(--mint-2); border-radius: 8px;
+        padding: 0.95rem 1.15rem; margin: 0 0 1.4rem; color: var(--muted); font-size: 0.96rem;
+      }
+      .signup-note b { color: var(--teal-ink); }
+      .form-grid { display: grid; gap: 1.15rem 1.2rem; }
+      @media (min-width: 640px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+      .field { display: grid; gap: 0.4rem; align-content: start; }
+      .field.full { grid-column: 1 / -1; }
+      .field label, .field .field-label { font-weight: 900; line-height: 1.5; }
+      .field .req { color: var(--orange); font-weight: 900; margin-left: 0.2rem; }
+      .field .opt { color: var(--muted); font-weight: 500; font-size: 0.88rem; }
+      .field input[type="text"], .field input[type="tel"], .field textarea {
+        width: 100%; font: inherit; color: var(--ink);
+        background: #fff; border: 2px solid var(--line); border-radius: 8px;
+        padding: 0.7rem 0.9rem; min-height: 3rem;
+        transition: border-color 0.15s ease;
+      }
+      .field textarea { min-height: 5.2rem; resize: vertical; line-height: 1.65; }
+      .field input:focus, .field textarea:focus { outline: none; border-color: var(--teal); }
+      .field input::placeholder, .field textarea::placeholder { color: #9db3ad; }
+      .choice-row { display: grid; gap: 0.7rem; }
+      @media (min-width: 640px) { .choice-row { grid-template-columns: 1fr 1fr; } }
+      .choice {
+        display: flex; align-items: center; gap: 0.65rem; cursor: pointer;
+        border: 2px solid var(--line); border-radius: 10px; background: #fff;
+        padding: 0.8rem 1rem; font-weight: 700; min-height: 3.2rem;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .choice:hover { border-color: var(--teal); }
+      .choice input { width: 1.25rem; height: 1.25rem; accent-color: var(--teal); flex: none; margin: 0; }
+      .choice:has(input:checked) { border-color: var(--teal); background: var(--mint-2); color: var(--teal-ink); }
+      .refund-box {
+        background: var(--mint-2); border-radius: 8px;
+        padding: 1rem 1.15rem; margin-top: 1.4rem;
+      }
+      .refund-box h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+      .refund-box ul { margin: 0 0 0.9rem; padding-left: 1.2rem; color: var(--muted); font-size: 0.95rem; }
+      .agree-row {
+        display: flex; align-items: center; gap: 0.65rem; cursor: pointer;
+        font-weight: 900; min-height: 2.75rem;
+      }
+      .agree-row input { width: 1.35rem; height: 1.35rem; accent-color: var(--teal); flex: none; margin: 0; }
+      .form-error {
+        display: none; margin-top: 1.1rem;
+        background: #fff3e6; color: #8a4f00; border-radius: 8px;
+        padding: 0.85rem 1.1rem; font-weight: 700; line-height: 1.6;
+      }
+      .form-error.show { display: block; }
+      .signup-submit { width: 100%; margin-top: 1.4rem; font-size: 1.12rem; padding: 1rem; }
+      .signup-submit[disabled] { background: #c8d8d4; color: #5f737a; cursor: not-allowed; opacity: 1; }
+      .signup-success { display: none; text-align: center; padding: 1.6rem 0.5rem 0.8rem; }
+      .signup-success.show { display: block; }
+      .signup-success .ok-badge {
+        width: 4rem; height: 4rem; border-radius: 50%; margin: 0 auto 1.1rem;
+        background: var(--mint); display: grid; place-items: center;
+      }
+      .signup-success h3 { margin: 0 0 0.6rem; font-size: 1.45rem; }
+      .signup-success p { color: var(--muted); margin: 0 auto 0.6rem; max-width: 30rem; }
+      .signup-success .again {
+        background: none; border: 0; color: var(--teal-ink);
+        font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+        padding: 0.6rem 1rem; margin-top: 0.6rem;
+      }
+      .signup-closed {
+        display: none; background: var(--mint-2); border-radius: 8px;
+        padding: 1.1rem 1.2rem; font-weight: 700; color: var(--muted); text-align: center;
+      }
+      .signup-closed.show { display: block; }
+
       /* ---------- Final CTA / footer ---------- */
       .final {
         background: linear-gradient(135deg, var(--teal-deep), var(--teal));
@@ -1006,8 +1077,102 @@
             </details>
             <details class="expand">
               <summary>怎麼報名？</summary>
-              <div class="body"><p>在本頁報名卡先選擇上午班或下午班，再點「立即報名」，會在新分頁開啟該梯次的報名表單，填寫送出即可。早鳥價 NT$12,800 適用至 2027 年 1 月 10 日，正式報名至 1 月 17 日截止；每梯只有 4 個名額，額滿為止。</p></div>
+              <div class="body"><p>在本頁選擇上午班或下午班，填寫下方報名表單送出即可，報名後老師會打電話與家長聯絡確認。早鳥價 NT$12,800 適用至 2027 年 1 月 10 日，正式報名至 1 月 17 日截止；每梯只有 4 個名額，額滿為止。</p></div>
             </details>
+          </section>
+
+          <!-- 報名表單 -->
+          <section class="card" id="signup">
+            <h2>報名表單
+              <span class="sub">2027/01/29（五）– 02/01（一）四天，每梯只收 4 人。填寫送出後，老師會打電話與家長聯絡確認，並加 Line 聯繫。</span>
+            </h2>
+
+            <div class="signup-closed" id="signup-closed">本梯次報名已截止，謝謝您的關注。</div>
+
+            <form id="signup-form" novalidate>
+              <p class="pc-session-title" id="form-session-title">選擇梯次<span class="req" aria-hidden="true">*</span></p>
+              <div class="sessions" role="radiogroup" aria-labelledby="form-session-title" style="margin-top:0">
+                <button class="session" role="radio" aria-checked="false" type="button" data-session="上午班 08:00–12:00">
+                  <span class="s-top"><h3>上午班</h3><span class="radio" aria-hidden="true"></span></span>
+                  <span class="time">08:00–12:00</span>
+                  <p>2027/01/29（五）– 02/01（一），共四天</p>
+                </button>
+                <button class="session" role="radio" aria-checked="false" type="button" data-session="下午班 13:00–17:00">
+                  <span class="s-top"><h3>下午班</h3><span class="radio" aria-hidden="true"></span></span>
+                  <span class="time">13:00–17:00</span>
+                  <p>2027/01/29（五）– 02/01（一），共四天</p>
+                </button>
+              </div>
+
+              <p class="signup-note" style="margin-top:1.3rem"><b>筆電說明：</b>課程需要筆電寫程式。若無法自備，可代租筆電，四天 NT$1,500（押金另計，課程結束退還），報名後老師會電話確認。</p>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="f-student">學生姓名<span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-student" name="student" type="text" autocomplete="off" required />
+                </div>
+                <div class="field">
+                  <label for="f-school">學校與年級<span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-school" name="school" type="text" placeholder="例：○○國中 八年級" required />
+                </div>
+                <div class="field">
+                  <label for="f-parent">家長姓名<span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-parent" name="parent" type="text" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="f-phone">家長手機<span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="09xx-xxx-xxx" required />
+                </div>
+                <div class="field">
+                  <label for="f-time">家長方便電話聯絡的時間<span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-time" name="time" type="text" placeholder="例：平日晚上 7 點後" required />
+                </div>
+                <div class="field">
+                  <label for="f-line">家長 Line ID<span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-line" name="line" type="text" autocomplete="off" required />
+                </div>
+                <div class="field full">
+                  <span class="field-label" id="f-laptop-label">學員是否有筆電可帶到課堂使用？<span class="req" aria-hidden="true">*</span></span>
+                  <div class="choice-row" role="radiogroup" aria-labelledby="f-laptop-label">
+                    <label class="choice"><input type="radio" name="laptop" value="有，會自備筆電" required />有，會自備筆電</label>
+                    <label class="choice"><input type="radio" name="laptop" value="沒有，需要協助" />沒有，需要協助</label>
+                  </div>
+                </div>
+                <div class="field full">
+                  <label for="f-experience">程式或電機相關經驗 <span class="opt">（選填）</span></label>
+                  <textarea id="f-experience" name="experience" placeholder="例：學過 Scratch、參加過機器人社團，沒有也沒關係"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="f-other">其他想讓老師知道的事 <span class="opt">（選填）</span></label>
+                  <textarea id="f-other" name="other"></textarea>
+                </div>
+              </div>
+
+              <div class="refund-box">
+                <h3>退費規則（請勾選同意）</h3>
+                <ul>
+                  <li>1/10 前取消：退還 90%</li>
+                  <li>1/11–1/17 取消：退還 50%</li>
+                  <li>1/18 後取消：不退費，材料可領取</li>
+                  <li>少於 4 人不開班：全額退還</li>
+                </ul>
+                <label class="agree-row"><input type="checkbox" id="f-agree" name="agree" value="我已閱讀並同意" required />我已閱讀並同意</label>
+              </div>
+
+              <p class="form-error" id="form-error" role="alert"></p>
+              <button class="btn btn-teal signup-submit" id="signup-submit" type="submit">送出報名</button>
+              <p class="pc-note">有任何問題，歡迎來信 <a href="mailto:collecting.likes.1213@gmail.com">collecting.likes.1213@gmail.com</a></p>
+            </form>
+
+            <div class="signup-success" id="signup-success" aria-live="polite">
+              <div class="ok-badge" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24"><path d="M4 12.5 l5 5 L20 6.5" fill="none" stroke="#00a896" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3>報名資料已送出！</h3>
+              <p id="success-detail"></p>
+              <p>老師會打電話與家長聯絡確認，並加 Line 聯繫，請留意來電。名額以訂金繳納後保留為準。</p>
+              <button class="again" id="signup-again" type="button">填寫另一份報名表</button>
+            </div>
           </section>
         </div>
       </div>
@@ -1255,19 +1420,10 @@
         tickCountdown();
         setInterval(tickCountdown, 30000);
 
-        /* ---------- Signup buttons link to the Google Form ----------
-           上午班與下午班各用一張 Google 表單：選哪班，按鈕就連到哪班的表單，
-           在新分頁開啟。
+        /* ---------- Signup buttons scroll to the built-in form ----------
            A session must be picked first: without one, every signup button
-           scrolls to the price card so the visitor chooses 上午班 / 下午班. */
-        var FORM_URLS = {
-          morning: "https://docs.google.com/forms/d/e/1FAIpQLSdL3DculXMa9z_dHL-IEN03hruAyVjuhwW1WKgFskwW6PIZhw/viewform",
-          afternoon: "https://docs.google.com/forms/d/e/1FAIpQLSfWeAvoBW1iw59HMT8h9fN4UFHwuTpGwpjfNLXfwpkkI5NkCw/viewform"
-        };
-        function formUrlForSession() {
-          if (!selectedSession) return null;
-          return selectedSession.indexOf("下午班") === 0 ? FORM_URLS.afternoon : FORM_URLS.morning;
-        }
+           scrolls to the price card so the visitor chooses 上午班 / 下午班;
+           with one, it scrolls to the signup form at the bottom. */
         document.querySelectorAll("[data-signup]").forEach(function (b) {
           b.addEventListener("click", function () {
             if (currentPhase === "closed") return;
@@ -1275,8 +1431,133 @@
               document.getElementById("pricing").scrollIntoView({ behavior: "smooth", block: "center" });
               return;
             }
-            window.open(formUrlForSession(), "_blank", "noopener");
+            document.getElementById("signup").scrollIntoView({ behavior: "smooth" });
           });
+        });
+
+        /* ---------- Built-in signup form → Google Forms backend ----------
+           上午班與下午班各用一張 Google 表單當後台：欄位與表單相同，
+           送出時依所選梯次 POST 到該表單的 formResponse，
+           entry ID 對照取自表單頁面。跨網域送出用 no-cors，
+           回應不可讀，網路層成功即視為送出完成。 */
+        var FORM_TARGETS = {
+          morning: {
+            url: "https://docs.google.com/forms/d/e/1FAIpQLSdL3DculXMa9z_dHL-IEN03hruAyVjuhwW1WKgFskwW6PIZhw/formResponse",
+            viewUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdL3DculXMa9z_dHL-IEN03hruAyVjuhwW1WKgFskwW6PIZhw/viewform",
+            entry: {
+              student: "entry.864322916", school: "entry.234522236",
+              parent: "entry.455825350", phone: "entry.524743539",
+              time: "entry.2011415956", line: "entry.128687069",
+              laptop: "entry.219517991", experience: "entry.1727568324",
+              other: "entry.1541864068", agree: "entry.2053993705"
+            }
+          },
+          afternoon: {
+            url: "https://docs.google.com/forms/d/e/1FAIpQLSfWeAvoBW1iw59HMT8h9fN4UFHwuTpGwpjfNLXfwpkkI5NkCw/formResponse",
+            viewUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfWeAvoBW1iw59HMT8h9fN4UFHwuTpGwpjfNLXfwpkkI5NkCw/viewform",
+            entry: {
+              student: "entry.1396062856", school: "entry.786533037",
+              parent: "entry.918613807", phone: "entry.1530657612",
+              time: "entry.712230983", line: "entry.830025076",
+              laptop: "entry.1034708831", experience: "entry.36133283",
+              other: "entry.975614552", agree: "entry.84176476"
+            }
+          }
+        };
+        var signupForm = document.getElementById("signup-form");
+        var signupSubmit = document.getElementById("signup-submit");
+        var formError = document.getElementById("form-error");
+        var signupSuccess = document.getElementById("signup-success");
+
+        function showFormError(msg) {
+          formError.textContent = msg;
+          formError.classList.add("show");
+          formError.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        function fieldValue(name) {
+          var el = signupForm.elements[name];
+          return el ? String(el.value || "").trim() : "";
+        }
+        if (currentPhase === "closed") {
+          signupForm.style.display = "none";
+          document.getElementById("signup-closed").classList.add("show");
+        }
+        signupForm.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          formError.classList.remove("show");
+          if (currentPhase === "closed") {
+            showFormError("本梯次報名已截止。");
+            return;
+          }
+          if (!selectedSession) {
+            showFormError("請先選擇上午班或下午班。");
+            document.getElementById("form-session-title").scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+          var required = [
+            ["student", "學生姓名"], ["school", "學校與年級"],
+            ["parent", "家長姓名"], ["phone", "家長手機"],
+            ["time", "家長方便電話聯絡的時間"], ["line", "家長 Line ID"]
+          ];
+          for (var i = 0; i < required.length; i++) {
+            if (!fieldValue(required[i][0])) {
+              showFormError("請填寫「" + required[i][1] + "」。");
+              signupForm.elements[required[i][0]].focus();
+              return;
+            }
+          }
+          var laptop = signupForm.querySelector('input[name="laptop"]:checked');
+          if (!laptop) {
+            showFormError("請選擇學員是否有筆電可帶到課堂使用。");
+            return;
+          }
+          if (!document.getElementById("f-agree").checked) {
+            showFormError("請先閱讀退費規則並勾選「我已閱讀並同意」。");
+            return;
+          }
+          var target = selectedSession.indexOf("下午班") === 0
+            ? FORM_TARGETS.afternoon : FORM_TARGETS.morning;
+          var params = new URLSearchParams();
+          params.append(target.entry.student, fieldValue("student"));
+          params.append(target.entry.school, fieldValue("school"));
+          params.append(target.entry.parent, fieldValue("parent"));
+          params.append(target.entry.phone, fieldValue("phone"));
+          params.append(target.entry.time, fieldValue("time"));
+          params.append(target.entry.line, fieldValue("line"));
+          params.append(target.entry.laptop, laptop.value);
+          params.append(target.entry.experience, fieldValue("experience"));
+          params.append(target.entry.other, fieldValue("other"));
+          params.append(target.entry.agree, "我已閱讀並同意");
+          params.append("fvv", "1");
+          params.append("pageHistory", "0");
+
+          signupSubmit.disabled = true;
+          signupSubmit.textContent = "送出中…";
+          fetch(target.url, { method: "POST", mode: "no-cors", body: params })
+            .then(function () {
+              document.getElementById("success-detail").textContent =
+                fieldValue("student") + " 已報名" + selectedSession +
+                "（2027/01/29 – 02/01，共四天）。";
+              signupForm.style.display = "none";
+              signupSuccess.classList.add("show");
+              document.getElementById("signup").scrollIntoView({ behavior: "smooth" });
+            })
+            .catch(function () {
+              signupSubmit.disabled = false;
+              signupSubmit.textContent = "送出報名";
+              formError.innerHTML = "送出失敗，可能是網路問題。請再試一次，或改用" +
+                '<a href="' + target.viewUrl + '" target="_blank" rel="noopener">Google 表單報名</a>。';
+              formError.classList.add("show");
+              formError.scrollIntoView({ behavior: "smooth", block: "center" });
+            });
+        });
+        document.getElementById("signup-again").addEventListener("click", function () {
+          signupForm.reset();
+          signupSubmit.disabled = false;
+          signupSubmit.textContent = "送出報名";
+          signupSuccess.classList.remove("show");
+          signupForm.style.display = "";
+          document.getElementById("signup").scrollIntoView({ behavior: "smooth" });
         });
 
         /* ---------- Tab scrollspy ---------- */
